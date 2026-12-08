@@ -49,9 +49,11 @@ public final class LumenMiningTools implements ModInitializer {
 
     /** Replaces the live settings (used by reload and by the headless test). */
     public static void apply(Config c) {
-        config = c;
-        instamine = new InstamineService(c.instamine);
-        hammer = new HammerService(c.hammer);
+        InstamineService i = new InstamineService(c.instamine);
+        HammerService h = new HammerService(c.hammer);
+        config = c; // only after both services built, so a failure never leaves a half-applied config
+        instamine = i;
+        hammer = h;
     }
 
     /** Applies new settings and writes them to the file (used when an operator edits them in game). */
@@ -127,6 +129,8 @@ public final class LumenMiningTools implements ModInitializer {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("reload").executes(ctx -> {
                             apply(Config.load(file, config));
+                            for (ServerPlayer other : ctx.getSource().getServer().getPlayerList().getPlayers())
+                                dev.lumenmc.miningtools.net.Sync.push(other); // clients show the new limits
                             ctx.getSource().sendSuccess(() -> Component.literal("LumenMiningTools: settings reloaded"), true);
                             return Command.SINGLE_SUCCESS;
                         })));

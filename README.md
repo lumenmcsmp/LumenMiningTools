@@ -29,7 +29,7 @@ A netherite pickaxe with Efficiency V under Haste II breaks selected blocks the 
 - `/lumenminingtools reload` (op; `/miningtools reload` still works) re-reads the file.
 
 ## Hammer
-After you break a block with the hammer tool (netherite pickaxe or shovel, Efficiency V, Haste II by default), the blocks around it break too, through the normal break path: drops, durability, XP and protection/claim mods all behave as if you had mined each block.
+After you break a block with the hammer tool (netherite pickaxe or shovel, Efficiency V, Haste II by default), the blocks around it break too, through the normal break path (plus spawn protection and the world border): drops, durability, XP and protection/claim mods all behave as if you had mined each block.
 
 - `/hammer` toggles it for you, `/hammer on|off`, `/hammer size 1|3|5`. Right-clicking with the tool cycles the size (1x1x1, 3x3x3, 5x5x5). Your choice is saved per player.
 - Portal particles show which blocks the next swing breaks.

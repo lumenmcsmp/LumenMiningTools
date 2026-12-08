@@ -6,8 +6,6 @@ import dev.lumenmc.miningtools.logic.Instamine.HasteMode;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -17,8 +15,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 
-import java.util.HashMap;
-import java.util.Map;
 
 /** "Is this player holding the right tool with enough Efficiency and haste?" Shared by instamine and hammer. */
 public final class ToolGate {
@@ -27,7 +23,7 @@ public final class ToolGate {
     private final HasteMode hasteMode;
     private final int minHasteLevel;
     private final boolean blockOnFatigue;
-    private final Map<String, TagKey<Item>> itemTags = new HashMap<>();
+    private final TagLookup<Item> itemTags;
 
     public ToolGate(java.util.List<String> tools, int minEfficiency, HasteMode hasteMode, int minHasteLevel, boolean blockOnFatigue) {
         this.tools = new IdList(tools);
@@ -35,12 +31,12 @@ public final class ToolGate {
         this.hasteMode = hasteMode;
         this.minHasteLevel = minHasteLevel;
         this.blockOnFatigue = blockOnFatigue;
-        for (String t : this.tools.tagIds()) itemTags.put(t, TagKey.create(Registries.ITEM, Identifier.parse(t)));
+        this.itemTags = new TagLookup<>(this.tools, Registries.ITEM);
     }
 
     public boolean toolMatches(ItemStack stack) {
         return !stack.isEmpty() && tools.matches(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
-                t -> stack.is(itemTags.get(t)));
+                itemTags.in(stack::is));
     }
 
     /** Tool in the main hand plus Efficiency, haste and fatigue rules. */

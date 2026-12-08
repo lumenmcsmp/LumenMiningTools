@@ -17,7 +17,12 @@ public final class PlayerStore {
         try {
             settings = Files.exists(file) ? PlayerSettings.fromJson(Files.readString(file)) : new PlayerSettings();
         } catch (IOException | RuntimeException e) {
-            LumenMiningTools.LOGGER.error("Could not read {}, starting with empty hammer settings (the file is kept until the next save)", file, e);
+            LumenMiningTools.LOGGER.error("Could not read {}, starting with empty hammer settings (a copy is kept as .broken)", file, e);
+            try {
+                Files.copy(file, file.resolveSibling(file.getFileName() + ".broken"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException | RuntimeException ignored) {
+                // best effort
+            }
             settings = new PlayerSettings();
         }
     }

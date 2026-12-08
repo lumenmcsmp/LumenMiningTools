@@ -9,10 +9,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -36,14 +34,14 @@ public final class HammerService {
     private final Config.HammerConfig cfg;
     private final ToolGate gate;
     private final IdList unbreakable;
-    private final Map<String, TagKey<Block>> blockTags = new HashMap<>();
+    private final TagLookup<Block> blockTags;
     private final Map<UUID, Long> lastCycle = new HashMap<>();
 
     public HammerService(Config.HammerConfig cfg) {
         this.cfg = cfg;
         this.gate = new ToolGate(cfg.tools, cfg.minEfficiency, cfg.hasteMode, cfg.minHasteLevel, cfg.blockOnMiningFatigue);
         this.unbreakable = new IdList(cfg.unbreakable);
-        for (String t : unbreakable.tagIds()) blockTags.put(t, TagKey.create(Registries.BLOCK, Identifier.parse(t)));
+        this.blockTags = new TagLookup<>(unbreakable, Registries.BLOCK);
     }
 
     public Config.HammerConfig config() {
@@ -111,9 +109,13 @@ public final class HammerService {
         return out;
     }
 
-    private boolean candidate(ServerLevel level, BlockPos np, BlockState ns, float centerHardness, ItemStack tool) {
+    private boolean candidate(ServerLevel level, ServerPlayer p, BlockPos np, float centerHardness, ItemStack tool) {
+        if (!level.hasChunkAt(np)) return false; // never load chunks just to hammer them
+        BlockState ns = level.getBlockState(np);
         if (ns.isAir() || ns.getBlock() instanceof LiquidBlock) return false;
-        if (unbreakable.matches(BuiltInRegistries.BLOCK.getKey(ns.getBlock()).toString(), t -> ns.is(blockTags.get(t)))) return false;
+        // spawn protection and the world border are only checked by vanilla for the block the player clicked
+        if (!level.mayInteract(p, np)) return false;
+        if (unbreakable.matches(BuiltInRegistries.BLOCK.getKey(ns.getBlock()).toString(), blockTags.in(ns::is))) return false;
         float h = ns.getDestroySpeed(level, np);
         if (h < 0) return false;
         if (cfg.hardnessCap && h > centerHardness) return false;
@@ -130,7 +132,7 @@ public final class HammerService {
         float ch = cs.getDestroySpeed(level, center);
         ItemStack tool = p.getMainHandItem();
         for (BlockPos np : shape(p, center, face, entry(p).radius)) {
-            if (!candidate(level, np, level.getBlockState(np), ch, tool)) continue;
+            if (!candidate(level, p, np, ch, tool)) continue;
             level.sendParticles(p, ParticleTypes.PORTAL, false, false, np.getX() + 0.5, np.getY() + 0.5, np.getZ() + 0.5, 3, 0.1, 0.1, 0.1, 0.1);
         }
     }
@@ -154,8 +156,7 @@ public final class HammerService {
         try {
             for (BlockPos np : shape(p, pos, face, radius)) {
                 if (tool.isEmpty()) break; // the tool broke
-                BlockState ns = level.getBlockState(np);
-                if (!candidate(level, np, ns, ch, tool)) continue;
+                if (!candidate(level, p, np, ch, tool)) continue;
                 p.gameMode.destroyBlock(np); // fires the break events, so protection mods can say no
             }
         } finally {

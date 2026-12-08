@@ -295,6 +295,29 @@ public class ServerTest implements ModInitializer {
         swing(level, "{\"hammer\":{\"onlyEffectiveBlocks\":false}}", true, 1, eff5.copy(), beacon, null);
         check("onlyEffectiveBlocks off: dirt goes too", remaining(level, 1) == 0);
 
+        // vanilla only checks spawn protection / world border for the clicked block: the extras must respect them too
+        clear(level); cube(level, 1, Blocks.STONE);
+        var border = level.getWorldBorder();
+        double oldSize = border.getSize(), oldX = border.getCenterX(), oldZ = border.getCenterZ();
+        border.setCenter(CENTER.getX() + 0.5, CENTER.getZ() + 0.5);
+        border.setSize(1.0); // only the column x=2000,z=2000 is inside
+        swing(level, cube, true, 1, eff5.copy(), beacon, null);
+        border.setSize(oldSize);
+        border.setCenter(oldX, oldZ);
+        check("world border: hammer only breaks the extra blocks inside the border (remaining " + remaining(level, 1) + ")",
+                remaining(level, 1) == 27 - 3 && level.getBlockState(CENTER.offset(1, 0, 0)).is(Blocks.STONE));
+
+        // a malformed tag id in the config must not crash or half-apply
+        clear(level); cube(level, 1, Blocks.STONE);
+        boolean threw = false;
+        try {
+            swing(level, "{\"instamine\":{\"tools\":[\"#Bad Tag\"],\"blocks\":[\"#Bad Tag\"]},\"hammer\":{\"tools\":[\"#Bad Tag\",\"minecraft:netherite_pickaxe\"],\"unbreakable\":[\"#Bad Tag\"]}}",
+                    true, 1, eff5.copy(), beacon, null);
+        } catch (RuntimeException e) {
+            threw = true;
+        }
+        check("malformed #tag in the config is ignored (threw=" + threw + ", remaining " + remaining(level, 1) + ")", !threw && remaining(level, 1) == 0);
+
         // right-click cycle (and the double-event guard)
         clear(level);
         LumenMiningTools.apply(Config.parse(cube));

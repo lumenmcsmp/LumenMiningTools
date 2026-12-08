@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2
+- Fix: the hammer now respects spawn protection and the world border for the extra blocks (vanilla only checks them for the block you click, so you could break protected blocks next to an unprotected one).
+- Fix: a malformed `#tag` in `tools`, `blocks` or `unbreakable` (for example `#Bad Tag`) crashed the server on start and could leave a half-applied config on reload or settings push. It is now logged and ignored, and settings are applied all-or-nothing.
+- The hammer no longer loads chunks just to look at blocks around the mined one.
+- `/lumenminingtools reload` now refreshes the limits shown to clients with the mod.
+- An unreadable `lumenminingtools_players.json` is copied to `.broken` before it can be overwritten.
+
 ## 0.5.1
 - Keybinds are now unbound by default; assign them in Controls.
 

@@ -1,0 +1,7 @@
+MiningTools
+Copyright 2026 Leivur Gargiulo
+
+The instamine idea and its conditions (Efficiency V, Haste II, a speed multiplier applied in Player.getDestroySpeed)
+and, in a later release, the renewable deepslate (lava over water) come from "Deepslate Instamine" by nicguzzo,
+https://github.com/nicguzzo/deepslateinstamine, licensed under the Apache License 2.0. This project is licensed under
+the same license; see LICENSE.

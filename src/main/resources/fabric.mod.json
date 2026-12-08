@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "miningtools",
+  "version": "${version}",
+  "name": "MiningTools",
+  "description": "Server-side instamine, hammer and renewable deepslate for Fabric. Works with vanilla clients.\n\nReport issues to: https://github.com/LeivurGargiulo/MiningTools/issues",
+  "authors": [
+    "LeivurGargiulo",
+    "nicguzzo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/LeivurGargiulo/MiningTools",
+    "sources": "https://github.com/LeivurGargiulo/MiningTools",
+    "issues": "https://github.com/LeivurGargiulo/MiningTools/issues"
+  },
+  "license": "Apache-2.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.leivur.miningtools.MiningTools"
+    ],
+    "client": [
+      "dev.leivur.miningtools.client.MiningToolsClient"
+    ],
+    "modmenu": [
+      "dev.leivur.miningtools.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "miningtools.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "leivurui": ">=0.2.0"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "icon": "assets/miningtools/icon.png"
+}

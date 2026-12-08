@@ -3,15 +3,15 @@
   "id": "miningtools",
   "version": "${version}",
   "name": "MiningTools",
-  "description": "Server-side instamine, hammer and renewable deepslate for Fabric. Works with vanilla clients.\n\nReport issues to: https://github.com/LeivurGargiulo/MiningTools/issues",
+  "description": "Server-side instamine, hammer and renewable deepslate for Fabric. Works with vanilla clients.\n\nReport issues to: https://github.com/lumenmcsmp/MiningTools/issues",
   "authors": [
-    "LeivurGargiulo",
+    "LumenMC",
     "nicguzzo"
   ],
   "contact": {
-    "homepage": "https://github.com/LeivurGargiulo/MiningTools",
-    "sources": "https://github.com/LeivurGargiulo/MiningTools",
-    "issues": "https://github.com/LeivurGargiulo/MiningTools/issues"
+    "homepage": "https://github.com/lumenmcsmp/MiningTools",
+    "sources": "https://github.com/lumenmcsmp/MiningTools",
+    "issues": "https://github.com/lumenmcsmp/MiningTools/issues"
   },
   "license": "Apache-2.0",
   "environment": "*",

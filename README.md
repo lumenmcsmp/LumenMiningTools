@@ -44,4 +44,4 @@ The hammer breaks neighbours through the normal break path with your tool, so Fo
 Nothing here is needed to play: the server does all the work and vanilla clients are fine. With MiningTools on the client too you get:
 - Keys (rebindable): **H** toggles your hammer, **J** goes to the next size, plus an unbound key that opens the settings.
 - A settings screen (Mod Menu, or the key). Everyone sees their hammer on/off and size. Operators also edit the server settings there (instamine, hammer, renewable deepslate); the server checks the permission on every change, and it is written to `config/miningtools.json`. Lists (tools, blocks, unbreakable) are still edited in the file.
-- The screen needs [LeivurUI](https://github.com/LeivurGargiulo/LeivurUI) 0.2.0 or newer (recommended, optional). Without it the keys still work. To build from source, put `leivurui-<version>+26.3.jar` in `libs/`.
+- The screen needs [LeivurUI](https://github.com/lumenmcsmp/LeivurUI) 0.2.0 or newer (recommended, optional). Without it the keys still work. To build from source, put `leivurui-<version>+26.3.jar` in `libs/`.

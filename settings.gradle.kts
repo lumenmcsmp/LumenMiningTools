@@ -7,4 +7,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "MiningTools"
+rootProject.name = "LumenMiningTools"

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "miningtools",
+  "id": "lumenminingtools",
   "version": "${version}",
-  "name": "MiningTools",
+  "name": "LumenMiningTools",
   "description": "Server-side instamine, hammer and renewable deepslate for Fabric. Works with vanilla clients.\n\nReport issues to: https://github.com/lumenmcsmp/MiningTools/issues",
   "authors": [
     "LumenMC",
@@ -17,17 +17,17 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.leivur.miningtools.MiningTools"
+      "dev.lumenmc.miningtools.LumenMiningTools"
     ],
     "client": [
-      "dev.leivur.miningtools.client.MiningToolsClient"
+      "dev.lumenmc.miningtools.client.LumenMiningToolsClient"
     ],
     "modmenu": [
-      "dev.leivur.miningtools.client.ModMenuIntegration"
+      "dev.lumenmc.miningtools.client.ModMenuIntegration"
     ]
   },
   "mixins": [
-    "miningtools.mixins.json"
+    "lumenminingtools.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.19.3",
@@ -36,10 +36,10 @@
     "fabric-api": "*"
   },
   "recommends": {
-    "leivurui": ">=0.2.0"
+    "lumenui": ">=0.3.0"
   },
   "suggests": {
     "modmenu": "*"
   },
-  "icon": "assets/miningtools/icon.png"
+  "icon": "assets/lumenminingtools/icon.png"
 }

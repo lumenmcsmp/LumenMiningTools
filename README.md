@@ -1,13 +1,13 @@
-# MiningTools
+# LumenMiningTools
 
-![MiningTools](docs/thumbnail.png)
+![LumenMiningTools](docs/thumbnail.png)
 
 Server-side mining tools for Fabric. **Players do not need the mod**: a vanilla client works, because the server decides when a block breaks.
 
 ## Instamine
 A netherite pickaxe with Efficiency V under Haste II breaks selected blocks the moment you click them, with the normal break sound, particles, stats and drops. Everything is configurable.
 
-`config/miningtools.json`, created on first start:
+`config/lumenminingtools.json`, created on first start:
 
 ```json
 {
@@ -26,7 +26,7 @@ A netherite pickaxe with Efficiency V under Haste II breaks selected blocks the 
 
 - `tools` and `blocks` take ids and `#tags` (for example `#minecraft:logs`, `#minecraft:pickaxes`).
 - `hasteMode`: `NONE` (no haste needed), `ANY`, `LEVEL` (Haste `minHasteLevel` or more, from any source) or `BEACON_ONLY` (only the effect a beacon or conduit gives, not potions).
-- `/miningtools reload` (op) re-reads the file.
+- `/lumenminingtools reload` (op; `/miningtools reload` still works) re-reads the file.
 
 ## Hammer
 After you break a block with the hammer tool (netherite pickaxe or shovel, Efficiency V, Haste II by default), the blocks around it break too, through the normal break path: drops, durability, XP and protection/claim mods all behave as if you had mined each block.
@@ -41,7 +41,13 @@ Below Y=11 (`renewable.belowY`), lava flowing down onto water makes deepslate; l
 The hammer breaks neighbours through the normal break path with your tool, so Fortune, Silk Touch and Unbreaking apply. `onlyEffectiveBlocks` is on by default: the hammer only breaks blocks your tool actually mines faster (a pickaxe leaves dirt and logs alone).
 
 ## Optional client part (same jar)
-Nothing here is needed to play: the server does all the work and vanilla clients are fine. With MiningTools on the client too you get:
+Nothing here is needed to play: the server does all the work and vanilla clients are fine. With LumenMiningTools on the client too you get:
 - Keys (rebindable): **H** toggles your hammer, **J** goes to the next size, plus an unbound key that opens the settings.
-- A settings screen (Mod Menu, or the key). Everyone sees their hammer on/off and size. Operators also edit the server settings there (instamine, hammer, renewable deepslate); the server checks the permission on every change, and it is written to `config/miningtools.json`. Lists (tools, blocks, unbreakable) are still edited in the file.
-- The screen needs [LeivurUI](https://github.com/lumenmcsmp/LeivurUI) 0.2.0 or newer (recommended, optional). Without it the keys still work. To build from source, put `leivurui-<version>+26.3.jar` in `libs/`.
+- A settings screen (Mod Menu, or the key). Everyone sees their hammer on/off and size. Operators also edit the server settings there (instamine, hammer, renewable deepslate); the server checks the permission on every change, and it is written to `config/lumenminingtools.json`. Lists (tools, blocks, unbreakable) are still edited in the file.
+- The screen needs [LumenUI](https://github.com/lumenmcsmp/LeivurUI) 0.3.0 or newer (recommended, optional). Without it the keys still work. To build from source, put `lumenui-<version>+26.3.jar` in `libs/`.
+
+## Renamed from MiningTools (0.5.0)
+- Mod id is now `lumenminingtools`; the jar is `lumenminingtools-<version>+26.3.jar`. Remove the old `miningtools` jar.
+- On first start `config/miningtools.json` is copied to `config/lumenminingtools.json` and `<world>/miningtools_players.json` to `<world>/lumenminingtools_players.json` (the old files are kept).
+- Network ids moved to the `lumenminingtools` namespace, so a client still on 0.4.x is simply ignored by the server (and the other way around). Update both sides.
+- Key bindings and saved GUI positions start fresh (new ids). `/miningtools` still works as an alias of `/lumenminingtools`.

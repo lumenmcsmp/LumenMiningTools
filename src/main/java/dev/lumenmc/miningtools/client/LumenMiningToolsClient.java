@@ -24,8 +24,8 @@ public class LumenMiningToolsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(LumenMiningTools.MOD_ID, "main"));
-        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.lumenminingtools.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, category));
-        sizeKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.lumenminingtools.size", InputConstants.Type.KEYBOARD, InputConstants.KEY_J, category));
+        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.lumenminingtools.toggle", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
+        sizeKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.lumenminingtools.size", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
         settingsKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.lumenminingtools.settings", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
 
         ClientPlayNetworking.registerGlobalReceiver(StateInfo.TYPE, (payload, context) -> context.client().execute(() -> ClientState.set(payload)));

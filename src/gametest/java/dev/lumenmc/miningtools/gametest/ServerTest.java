@@ -346,6 +346,27 @@ public class ServerTest implements ModInitializer {
         int r4 = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius;
         check("/hammer off, /hammer toggles on, size 3 -> radius 1, even and too-big sizes are refused", off && on && r3 == 1 && r4 == 1);
 
+        // radius cap: an old file with 4 is cut to 3 on load, and neither the command nor the client packet goes past it
+        var cfgFile = net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("lumenminingtools.json");
+        try {
+            java.nio.file.Files.writeString(cfgFile, "{\"hammer\":{\"maxRadius\":4,\"defaultRadius\":4}}");
+            LumenMiningTools.apply(Config.load(cfgFile, LumenMiningTools.config()));
+            String saved = java.nio.file.Files.readString(cfgFile);
+            check("old config with radius 4 is cut to 3, also in the file", LumenMiningTools.config().hammer.maxRadius == 3
+                    && Config.parse(saved).hammer.defaultRadius == 3 && saved.contains("\"maxRadius\": 3"));
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius = 4;
+        check("a saved player radius of 4 is cut to 3", LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius == 3);
+        server.getCommands().performPrefixedCommand(src, "hammer size 1");
+        server.getCommands().performPrefixedCommand(src, "hammer size 9");
+        int afterNine = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius;
+        server.getCommands().performPrefixedCommand(src, "hammer size 7");
+        check("/hammer size 9 refused, 7 accepted", afterNine == 0 && LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius == 3);
+        check("a client asking for radius 4 is refused", !LumenMiningTools.hammer().setRadius(player, 4)
+                && LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius == 3);
+
         check("settings are written to the world folder", java.nio.file.Files.exists(server.getWorldPath(LevelResource.ROOT).resolve("lumenminingtools_players.json")));
         clear(level);
     }

@@ -24,7 +24,7 @@
   "lumenminingtools.options.min_haste": "Nivel mínimo de Prisa",
   "lumenminingtools.options.fatigue": "Bloquear con Fatiga de minería",
   "lumenminingtools.options.max_radius": "Tamaño máximo del hammer",
-  "lumenminingtools.options.max_radius_tip": "0 = 1x1x1, 1 = 3x3x3, 2 = 5x5x5...",
+  "lumenminingtools.options.max_radius_tip": "0 = 1x1x1, 1 = 3x3x3, 2 = 5x5x5, 3 = 7x7x7 (máximo)",
   "lumenminingtools.options.shape": "Forma del hammer",
   "lumenminingtools.options.hardness_cap": "Tope de dureza",
   "lumenminingtools.options.hardness_cap_tip": "Los bloques extra no pueden ser más duros que el que minaste.",

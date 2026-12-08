@@ -114,7 +114,7 @@ public final class LumenMiningTools implements ModInitializer {
                         return Command.SINGLE_SUCCESS;
                     }))
                     .then(Commands.literal("size")
-                            .then(Commands.argument("size", IntegerArgumentType.integer(1, 99)).executes(ctx -> {
+                            .then(Commands.argument("size", IntegerArgumentType.integer(1, dev.lumenmc.miningtools.logic.HammerShape.size(dev.lumenmc.miningtools.logic.HammerShape.MAX_RADIUS))).executes(ctx -> {
                                 int size = IntegerArgumentType.getInteger(ctx, "size");
                                 int max = 2 * hammer.config().maxRadius + 1;
                                 if (size % 2 == 0 || size > max) {

@@ -1,5 +1,6 @@
 package dev.lumenmc.miningtools.client.gui;
 
+import dev.lumenmc.miningtools.logic.HammerShape;
 import dev.lumenmc.miningtools.Config;
 import dev.lumenmc.miningtools.client.ClientBridge;
 import dev.lumenmc.miningtools.logic.HammerShape.Shape;
@@ -36,7 +37,7 @@ public final class SettingsScreen {
             b.section("lumenminingtools.options.hammer")
                     .toggle(t("active"), () -> active[0], v -> active[0] = v, false).tooltip(t("active_tip"));
             List<Integer> radii = new ArrayList<>();
-            for (int r = 0; r <= info.maxRadius(); r++) radii.add(r);
+            for (int r = 0; r <= Math.min(info.maxRadius(), HammerShape.MAX_RADIUS); r++) radii.add(r);
             b.choice(t("size"), radii, () -> radius[0], v -> radius[0] = v, 1, r -> Component.literal(size(r)))
                     .tooltip(t("size_tip"));
         }
@@ -63,7 +64,7 @@ public final class SettingsScreen {
                     .toggle(t("fatigue"), () -> c.instamine.blockOnMiningFatigue, v -> c.instamine.blockOnMiningFatigue = v, true)
                     .section("lumenminingtools.options.hammer_server")
                     .toggle(t("enabled"), () -> c.hammer.enabled, v -> c.hammer.enabled = v, true)
-                    .integer(t("max_radius"), () -> c.hammer.maxRadius, v -> c.hammer.maxRadius = v, 2, 0, 4)
+                    .integer(t("max_radius"), () -> c.hammer.maxRadius, v -> c.hammer.maxRadius = v, 2, 0, HammerShape.MAX_RADIUS)
                     .tooltip(t("max_radius_tip"))
                     .integer(t("min_efficiency"), () -> c.hammer.minEfficiency, v -> c.hammer.minEfficiency = v, 5, 0, 10)
                     .choice(t("haste_mode"), hasteModes, () -> c.hammer.hasteMode, v -> c.hammer.hasteMode = v, HasteMode.LEVEL, haste)

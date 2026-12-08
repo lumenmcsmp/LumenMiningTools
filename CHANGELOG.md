@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0
+- The largest hammer radius is now 3 (7x7x7), was 4. It applies to the config (an old `maxRadius` of 4 is cut to 3 and rewritten), saved player sizes, `/hammer size`, the client request and the settings screen.
+
 ## 0.5.2
 - Fix: the hammer now respects spawn protection and the world border for the extra blocks (vanilla only checks them for the block you click, so you could break protected blocks next to an unprotected one).
 - Fix: a malformed `#tag` in `tools`, `blocks` or `unbreakable` (for example `#Bad Tag`) crashed the server on start and could leave a half-applied config on reload or settings push. It is now logged and ignored, and settings are applied all-or-nothing.

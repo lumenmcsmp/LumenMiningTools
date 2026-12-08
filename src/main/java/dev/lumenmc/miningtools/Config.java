@@ -2,6 +2,7 @@ package dev.lumenmc.miningtools;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import dev.lumenmc.miningtools.logic.HammerShape;
 import dev.lumenmc.miningtools.logic.HammerShape.Shape;
 import dev.lumenmc.miningtools.logic.Instamine.HasteMode;
 
@@ -77,7 +78,7 @@ public final class Config {
         public boolean activeByDefault = false;
         /** Radius new players start with: 0 = 1x1x1, 1 = 3x3x3, 2 = 5x5x5. */
         public int defaultRadius = 1;
-        /** Biggest radius a player can pick. */
+        /** Biggest radius a player can pick (up to 3 = 7x7x7). */
         public int maxRadius = 2;
         /** CUBE, or FACE_PLANE (a flat square on the face you mine). */
         public Shape shape = Shape.CUBE;
@@ -130,7 +131,7 @@ public final class Config {
         if (h.minHasteLevel < 1) { h.minHasteLevel = 1; changed = true; }
         if (h.minHasteLevel > 10) { h.minHasteLevel = 10; changed = true; }
         if (h.maxRadius < 0) { h.maxRadius = 0; changed = true; }
-        if (h.maxRadius > 4) { h.maxRadius = 4; changed = true; } // 9x9x9 = 728 blocks per swing is already a lot
+        if (h.maxRadius > HammerShape.MAX_RADIUS) { h.maxRadius = HammerShape.MAX_RADIUS; changed = true; }
         if (h.defaultRadius < 0) { h.defaultRadius = 0; changed = true; }
         if (h.defaultRadius > h.maxRadius) { h.defaultRadius = h.maxRadius; changed = true; }
         return changed;

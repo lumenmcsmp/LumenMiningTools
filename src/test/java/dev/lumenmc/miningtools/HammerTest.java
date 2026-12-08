@@ -60,8 +60,9 @@ class HammerTest {
         assertTrue(c.hammer.hardnessCap);
         assertEquals(java.util.List.of("minecraft:netherite_pickaxe", "minecraft:netherite_shovel"), c.hammer.tools);
         Config bad = Config.parse("{\"hammer\":{\"maxRadius\":99,\"defaultRadius\":50,\"minHasteLevel\":0,\"shape\":null}}");
-        assertEquals(4, bad.hammer.maxRadius);
-        assertEquals(4, bad.hammer.defaultRadius);
+        assertEquals(3, bad.hammer.maxRadius);
+        assertEquals(3, bad.hammer.defaultRadius);
+        assertEquals(3, Config.parse("{\"hammer\":{\"maxRadius\":4}}").hammer.maxRadius, "an old config with 4 is cut to 3");
         assertEquals(1, bad.hammer.minHasteLevel);
         assertEquals(Shape.CUBE, bad.hammer.shape);
         assertEquals(c.toJson(), Config.parse(c.toJson()).toJson());

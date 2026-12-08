@@ -38,6 +38,9 @@ public final class HammerShape {
         return 2 * radius + 1;
     }
 
+    /** Hard cap for every radius setting: 3 = 7x7x7. */
+    public static final int MAX_RADIUS = 3;
+
     /** Next radius when cycling: 0, 1, ... maxRadius, then back to 0. */
     public static int nextRadius(int radius, int maxRadius) {
         return radius >= maxRadius ? 0 : radius + 1;

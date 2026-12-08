@@ -72,7 +72,7 @@ tasks.register("prepareServerTest") {
         File(d, "eula.txt").writeText("eula=true\n")
         File(d, "server.properties").writeText(
             "online-mode=false\nlevel-type=minecraft\\:flat\ngenerator-settings={\"layers\":[{\"block\":\"minecraft:stone\",\"height\":1}],\"biome\":\"minecraft:plains\"}\n" +
-            "server-port=25845\nspawn-protection=0\nview-distance=4\nsimulation-distance=4\nspawn-monsters=false\nspawn-animals=false\n" +
+            "server-port=${findProperty("testPort") ?: "25845"}\nspawn-protection=0\nview-distance=4\nsimulation-distance=4\nspawn-monsters=false\nspawn-animals=false\n" +
             "generate-structures=false\nlevel-name=world\nmax-tick-time=-1\n")
         File(d, "world").deleteRecursively()
     }

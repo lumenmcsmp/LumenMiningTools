@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1
+- Hammer and command messages in Spanish for es_* clients (resolved on the server).
+
 ## 0.6.0
 - The largest hammer radius is now 3 (7x7x7), was 4. It applies to the config (an old `maxRadius` of 4 is cut to 3 and rewritten), saved player sizes, `/hammer size`, the client request and the settings screen.
 

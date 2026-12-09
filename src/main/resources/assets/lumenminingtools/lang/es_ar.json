@@ -48,5 +48,13 @@
   "lumenminingtools.shape.face_plane": "Plano sobre la cara",
   "lumenminingtools.durability.per_block": "Por bloque",
   "lumenminingtools.durability.per_swing": "Por golpe",
-  "lumenminingtools.options.title": "LumenMiningTools"
+  "lumenminingtools.options.title": "LumenMiningTools",
+  "modmenu.nameTranslation.lumenminingtools": "Lumen Mining Tools",
+  "modmenu.descriptionTranslation.lumenminingtools": "Instamine, hammer y deepslate renovable del lado del servidor. Funciona con clientes vanilla.",
+  "lumenminingtools.command.disabled": "El hammer está desactivado en este servidor",
+  "lumenminingtools.command.bad_size": "El tamaño tiene que ser impar, de 1 a %1$s (1, 3, 5...)",
+  "lumenminingtools.command.reloaded": "LumenMiningTools: ajustes recargados",
+  "lumenminingtools.hammer.on": "Hammer activado",
+  "lumenminingtools.hammer.off": "Hammer desactivado",
+  "lumenminingtools.hammer.mode": "Modo del hammer %1$sx%1$sx%1$s"
 }

@@ -48,5 +48,13 @@
   "lumenminingtools.shape.cube": "Cube",
   "lumenminingtools.shape.face_plane": "Flat on the face",
   "lumenminingtools.durability.per_block": "Per block",
-  "lumenminingtools.durability.per_swing": "Per swing"
+  "lumenminingtools.durability.per_swing": "Per swing",
+  "modmenu.nameTranslation.lumenminingtools": "Lumen Mining Tools",
+  "modmenu.descriptionTranslation.lumenminingtools": "Server-side instamine, hammer and renewable deepslate for Fabric. Works with vanilla clients.",
+  "lumenminingtools.command.disabled": "The hammer is disabled on this server",
+  "lumenminingtools.command.bad_size": "Size must be odd, from 1 to %1$s (1, 3, 5...)",
+  "lumenminingtools.command.reloaded": "LumenMiningTools: settings reloaded",
+  "lumenminingtools.hammer.on": "Turned on hammer",
+  "lumenminingtools.hammer.off": "Turned off hammer",
+  "lumenminingtools.hammer.mode": "Hammer mode %1$sx%1$sx%1$s"
 }

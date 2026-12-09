@@ -8,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -62,7 +61,7 @@ public final class HammerService {
     public void setActive(ServerPlayer p, boolean on) {
         entry(p).active = on;
         LumenMiningTools.store().save();
-        say(p, "Turned " + (on ? "on" : "off") + " hammer");
+        say(p, on ? "lumenminingtools.hammer.on" : "lumenminingtools.hammer.off");
         dev.lumenmc.miningtools.net.Sync.push(p);
     }
 
@@ -76,7 +75,7 @@ public final class HammerService {
         entry(p).radius = radius;
         LumenMiningTools.store().save();
         int d = HammerShape.size(radius);
-        say(p, "Hammer mode " + d + "x" + d + "x" + d);
+        say(p, "lumenminingtools.hammer.mode", d);
         dev.lumenmc.miningtools.net.Sync.push(p);
         return true;
     }
@@ -172,7 +171,7 @@ public final class HammerService {
         }
     }
 
-    private static void say(ServerPlayer p, String text) {
-        p.sendSystemMessage(Component.literal(text), true);
+    private static void say(ServerPlayer p, String key, Object... args) {
+        p.sendSystemMessage(Lang.msg(p, key, args), true);
     }
 }

@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -99,7 +98,7 @@ public final class LumenMiningTools implements ModInitializer {
                     .executes(ctx -> {
                         ServerPlayer p = ctx.getSource().getPlayerOrException();
                         if (!hammer.config().enabled) {
-                            ctx.getSource().sendFailure(Component.literal("The hammer is disabled on this server"));
+                            ctx.getSource().sendFailure(Lang.msg(ctx.getSource(), "lumenminingtools.command.disabled"));
                             return 0;
                         }
                         hammer.toggle(p);
@@ -118,7 +117,7 @@ public final class LumenMiningTools implements ModInitializer {
                                 int size = IntegerArgumentType.getInteger(ctx, "size");
                                 int max = 2 * hammer.config().maxRadius + 1;
                                 if (size % 2 == 0 || size > max) {
-                                    ctx.getSource().sendFailure(Component.literal("Size must be odd, from 1 to " + max + " (1, 3, 5...)"));
+                                    ctx.getSource().sendFailure(Lang.msg(ctx.getSource(), "lumenminingtools.command.bad_size", max));
                                     return 0;
                                 }
                                 hammer.setRadius(ctx.getSource().getPlayerOrException(), (size - 1) / 2);
@@ -131,7 +130,7 @@ public final class LumenMiningTools implements ModInitializer {
                             apply(Config.load(file, config));
                             for (ServerPlayer other : ctx.getSource().getServer().getPlayerList().getPlayers())
                                 dev.lumenmc.miningtools.net.Sync.push(other); // clients show the new limits
-                            ctx.getSource().sendSuccess(() -> Component.literal("LumenMiningTools: settings reloaded"), true);
+                            ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), "lumenminingtools.command.reloaded"), true);
                             return Command.SINGLE_SUCCESS;
                         })));
         });

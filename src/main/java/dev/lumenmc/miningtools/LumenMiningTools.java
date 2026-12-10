@@ -93,7 +93,7 @@ public final class LumenMiningTools implements ModInitializer {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
-            dispatcher.register(Commands.literal("hammer")
+            dispatcher.register(Commands.literal("lumenhammer")
                     .requires(Commands.hasPermission(Commands.LEVEL_ALL))
                     .executes(ctx -> {
                         ServerPlayer p = ctx.getSource().getPlayerOrException();
@@ -123,7 +123,7 @@ public final class LumenMiningTools implements ModInitializer {
                                 hammer.setRadius(ctx.getSource().getPlayerOrException(), (size - 1) / 2);
                                 return Command.SINGLE_SUCCESS;
                             }))));
-            for (String name : new String[]{"lumenminingtools", "miningtools"}) // "miningtools" = old name, kept as alias
+            for (String name : new String[]{"lumenminingtools"})
                 dispatcher.register(Commands.literal(name)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("reload").executes(ctx -> {

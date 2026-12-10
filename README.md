@@ -26,12 +26,12 @@ A netherite pickaxe with Efficiency V under Haste II breaks selected blocks the 
 
 - `tools` and `blocks` take ids and `#tags` (for example `#minecraft:logs`, `#minecraft:pickaxes`).
 - `hasteMode`: `NONE` (no haste needed), `ANY`, `LEVEL` (Haste `minHasteLevel` or more, from any source) or `BEACON_ONLY` (only the effect a beacon or conduit gives, not potions).
-- `/lumenminingtools reload` (op; `/miningtools reload` still works) re-reads the file.
+- `/lumenminingtools reload` (op; `/lumenminingtools reload` still works) re-reads the file.
 
 ## Hammer
 After you break a block with the hammer tool (netherite pickaxe or shovel, Efficiency V, Haste II by default), the blocks around it break too, through the normal break path (plus spawn protection and the world border): drops, durability, XP and protection/claim mods all behave as if you had mined each block.
 
-- `/hammer` toggles it for you, `/hammer on|off`, `/hammer size 1|3|5` (up to 7 if `maxRadius` is 3). Right-clicking with the tool cycles the size (1x1x1, 3x3x3, 5x5x5). Your choice is saved per player.
+- `/lumenhammer` toggles it for you, `/lumenhammer on|off`, `/lumenhammer size 1|3|5` (up to 7 if `maxRadius` is 3). Right-clicking with the tool cycles the size (1x1x1, 3x3x3, 5x5x5). Your choice is saved per player.
 - Portal particles show which blocks the next swing breaks.
 - Settings under `"hammer"` in the config: `tools`, `minEfficiency` and the haste options (same as instamine), `activeByDefault`, `defaultRadius`, `maxRadius` (0 to 3, that is up to 7x7x7; a bigger value in an old config is cut to 3), `shape` (`CUBE` or `FACE_PLANE`, a flat square on the face you mine), `hardnessCap` (extra blocks must not be harder than the one you mined, so obsidian next to stone is safe), `onlyEffectiveBlocks`, `skipBlockEntities` (chests, furnaces...), `durability` (`PER_BLOCK` or `PER_SWING`), `dropsToPlayer`, `preview`, `cycleOnRightClick`, `cycleRequiresSneak`, `unbreakable`.
 
@@ -50,4 +50,4 @@ Nothing here is needed to play: the server does all the work and vanilla clients
 - Mod id is now `lumenminingtools`; the jar is `lumenminingtools-<version>+26.3.jar`. Remove the old `miningtools` jar.
 - On first start `config/miningtools.json` is copied to `config/lumenminingtools.json` and `<world>/miningtools_players.json` to `<world>/lumenminingtools_players.json` (the old files are kept).
 - Network ids moved to the `lumenminingtools` namespace, so a client still on 0.4.x is simply ignored by the server (and the other way around). Update both sides.
-- Key bindings and saved GUI positions start fresh (new ids). `/miningtools` still works as an alias of `/lumenminingtools`.
+- Key bindings and saved GUI positions start fresh (new ids). `/lumenminingtools` still works as an alias of `/lumenminingtools`.

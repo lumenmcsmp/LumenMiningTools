@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
+
 ## 0.6.1
 - Hammer and command messages in Spanish for es_* clients (resolved on the server).
 

@@ -335,14 +335,14 @@ public class ServerTest implements ModInitializer {
 
         // commands
         var src = player.createCommandSourceStack();
-        server.getCommands().performPrefixedCommand(src, "hammer off");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer off");
         boolean off = !LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).active;
-        server.getCommands().performPrefixedCommand(src, "hammer");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer");
         boolean on = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).active;
-        server.getCommands().performPrefixedCommand(src, "hammer size 3");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer size 3");
         int r3 = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius;
-        server.getCommands().performPrefixedCommand(src, "hammer size 4");
-        server.getCommands().performPrefixedCommand(src, "hammer size 9");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer size 4");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer size 9");
         int r4 = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius;
         check("/hammer off, /hammer toggles on, size 3 -> radius 1, even and too-big sizes are refused", off && on && r3 == 1 && r4 == 1);
 
@@ -359,10 +359,10 @@ public class ServerTest implements ModInitializer {
         }
         LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius = 4;
         check("a saved player radius of 4 is cut to 3", LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius == 3);
-        server.getCommands().performPrefixedCommand(src, "hammer size 1");
-        server.getCommands().performPrefixedCommand(src, "hammer size 9");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer size 1");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer size 9");
         int afterNine = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius;
-        server.getCommands().performPrefixedCommand(src, "hammer size 7");
+        server.getCommands().performPrefixedCommand(src, "lumenhammer size 7");
         check("/hammer size 9 refused, 7 accepted", afterNine == 0 && LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius == 3);
         check("a client asking for radius 4 is refused", !LumenMiningTools.hammer().setRadius(player, 4)
                 && LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius == 3);

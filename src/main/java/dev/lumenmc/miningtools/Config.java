@@ -74,7 +74,7 @@ public final class Config {
         public HasteMode hasteMode = HasteMode.LEVEL;
         public int minHasteLevel = 2;
         public boolean blockOnMiningFatigue = true;
-        /** New players start with the hammer on (they can still turn it off with /hammer). */
+        /** New players start with the hammer on (they can still turn it off with /lumenhammer). */
         public boolean activeByDefault = false;
         /** Radius new players start with: 0 = 1x1x1, 1 = 3x3x3, 2 = 5x5x5. */
         public int defaultRadius = 1;

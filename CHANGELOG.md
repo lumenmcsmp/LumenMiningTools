@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1
+- The hammer now breaks every block in the radius, not only the ones the tool is effective on (`onlyEffectiveBlocks` is off by default). Existing configs that saved `true` keep it; set it to `false` or use the settings screen.
+
 ## 0.7.0
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
 

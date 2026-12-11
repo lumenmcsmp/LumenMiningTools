@@ -284,16 +284,16 @@ public class ServerTest implements ModInitializer {
         for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, new AABB(CENTER).inflate(4))) if (e.getItem().is(Items.COAL)) coalPlain += e.getItem().getCount();
         check("no Fortune: exactly 27 coal (" + coalPlain + ")", coalPlain == 27);
 
-        // onlyEffectiveBlocks (default on): a pickaxe leaves dirt alone, off breaks it
+        // onlyEffectiveBlocks (default off): the hammer breaks dirt too, on makes a pickaxe leave it alone
         clear(level); cube(level, 1, Blocks.STONE);
         level.setBlock(CENTER.offset(1, 0, 0), Blocks.DIRT.defaultBlockState(), 2);
         level.setBlock(CENTER.offset(0, 1, 0), Blocks.OAK_LOG.defaultBlockState(), 2);
-        swing(level, cube, true, 1, eff5.copy(), beacon, null);
-        check("onlyEffectiveBlocks: dirt and a log next to stone stay with a pickaxe", remaining(level, 1) == 2);
+        swing(level, "{\"hammer\":{\"onlyEffectiveBlocks\":true}}", true, 1, eff5.copy(), beacon, null);
+        check("onlyEffectiveBlocks on: dirt and a log next to stone stay with a pickaxe", remaining(level, 1) == 2);
         clear(level); cube(level, 1, Blocks.STONE);
         level.setBlock(CENTER.offset(1, 0, 0), Blocks.DIRT.defaultBlockState(), 2);
-        swing(level, "{\"hammer\":{\"onlyEffectiveBlocks\":false}}", true, 1, eff5.copy(), beacon, null);
-        check("onlyEffectiveBlocks off: dirt goes too", remaining(level, 1) == 0);
+        swing(level, cube, true, 1, eff5.copy(), beacon, null);
+        check("onlyEffectiveBlocks off (default): dirt goes too", remaining(level, 1) == 0);
 
         // vanilla only checks spawn protection / world border for the clicked block: the extras must respect them too
         clear(level); cube(level, 1, Blocks.STONE);

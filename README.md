@@ -38,7 +38,7 @@ After you break a block with the hammer tool (netherite pickaxe or shovel, Effic
 ## Renewable deepslate (on by default)
 Below Y=11 (`renewable.belowY`), lava flowing down onto water makes deepslate; lava next to water makes cobbled deepslate (flowing) or obsidian (source); lava on soul soil beside blue ice makes calcite. Each part has its own switch: `renewable.enabled`, `deepslateFromFlow`, `cobbledDeepslate`, `calcite`. Ported from deepslateinstamine (Apache-2.0).
 
-The hammer breaks neighbours through the normal break path with your tool, so Fortune, Silk Touch and Unbreaking apply. `onlyEffectiveBlocks` is on by default: the hammer only breaks blocks your tool actually mines faster (a pickaxe leaves dirt and logs alone).
+The hammer breaks neighbours through the normal break path with your tool, so Fortune, Silk Touch and Unbreaking apply. `onlyEffectiveBlocks` is off by default: the hammer breaks every block in the radius (dirt, logs, gravel...). Turn it on to only break blocks your tool actually mines faster (a pickaxe then leaves dirt and logs alone). Blocks harder than the one you mined are still skipped (`hardnessCap`).
 
 ## Optional client part (same jar)
 Nothing here is needed to play: the server does all the work and vanilla clients are fine. With LumenMiningTools on the client too you get:

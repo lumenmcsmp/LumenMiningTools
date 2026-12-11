@@ -84,8 +84,8 @@ public final class Config {
         public Shape shape = Shape.CUBE;
         /** Extra blocks must not be harder to mine than the one you mined (keeps obsidian safe next to stone). */
         public boolean hardnessCap = true;
-        /** Only break extra blocks that the tool is the right tool for. */
-        public boolean onlyEffectiveBlocks = true;
+        /** Only break extra blocks that the tool is the right tool for (off: break everything in the radius). */
+        public boolean onlyEffectiveBlocks = false;
         /** Never break chests, furnaces and other blocks with an inventory or data. */
         public boolean skipBlockEntities = true;
         /** PER_BLOCK or PER_SWING. */

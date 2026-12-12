@@ -332,7 +332,7 @@ public class ServerTest implements ModInitializer {
         var src = player.createCommandSourceStack();
         server.getCommands().performPrefixedCommand(src, "lumen hammer off");
         boolean off = !LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).active;
-        server.getCommands().performPrefixedCommand(src, "lumenhammer");
+        server.getCommands().performPrefixedCommand(src, "lumen hammer");
         boolean on = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).active;
         server.getCommands().performPrefixedCommand(src, "lumen hammer size 3");
         int r3 = LumenMiningTools.store().entry(player, LumenMiningTools.config().hammer).radius;

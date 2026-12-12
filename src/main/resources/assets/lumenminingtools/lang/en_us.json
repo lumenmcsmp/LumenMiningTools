@@ -13,7 +13,7 @@
   "lumenminingtools.options.hammer_server": "Server: hammer (operators)",
   "lumenminingtools.options.renewable": "Server: renewable deepslate (operators)",
   "lumenminingtools.options.active": "Hammer on",
-  "lumenminingtools.options.active_tip": "Same as /lumenhammer. Needs a hammer tool, Efficiency and Haste as set by the server.",
+  "lumenminingtools.options.active_tip": "Same as /lumen hammer. Needs a hammer tool, Efficiency and Haste as set by the server.",
   "lumenminingtools.options.size": "Hammer size",
   "lumenminingtools.options.size_tip": "How many blocks around the one you mine.",
   "lumenminingtools.options.enabled": "Enabled",

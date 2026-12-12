@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.8.0
+- Commands: everything the mod offers now hangs from the single `/lumen` root (see the table in LumenMC `docs/COMANDOS.md`). The old `/lumen*` roots are gone, with no aliases.
 - Removed `hardnessCap`: the hammer now breaks everything in the radius except blocks vanilla cannot break (bedrock...) and the `unbreakable` list. An old `hardnessCap` in the config is ignored.
 
 ## 0.7.1

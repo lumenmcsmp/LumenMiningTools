@@ -93,7 +93,7 @@ public final class LumenMiningTools implements ModInitializer {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
-            dispatcher.register(Commands.literal("lumenhammer")
+            dispatcher.register(Commands.literal("lumen").then(Commands.literal("hammer")
                     .requires(Commands.hasPermission(Commands.LEVEL_ALL))
                     .executes(ctx -> {
                         ServerPlayer p = ctx.getSource().getPlayerOrException();
@@ -122,17 +122,14 @@ public final class LumenMiningTools implements ModInitializer {
                                 }
                                 hammer.setRadius(ctx.getSource().getPlayerOrException(), (size - 1) / 2);
                                 return Command.SINGLE_SUCCESS;
-                            }))));
-            for (String name : new String[]{"lumenminingtools"})
-                dispatcher.register(Commands.literal(name)
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.literal("reload").executes(ctx -> {
-                            apply(Config.load(file, config));
-                            for (ServerPlayer other : ctx.getSource().getServer().getPlayerList().getPlayers())
-                                dev.lumenmc.miningtools.net.Sync.push(other); // clients show the new limits
-                            ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), "lumenminingtools.command.reloaded"), true);
-                            return Command.SINGLE_SUCCESS;
-                        })));
+                            })))
+                    .then(Commands.literal("reload").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
+                        apply(Config.load(file, config));
+                        for (ServerPlayer other : ctx.getSource().getServer().getPlayerList().getPlayers())
+                            dev.lumenmc.miningtools.net.Sync.push(other); // clients show the new limits
+                        ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), "lumenminingtools.command.reloaded"), true);
+                        return Command.SINGLE_SUCCESS;
+                    }))));
         });
     }
 }

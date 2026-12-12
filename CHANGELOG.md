@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0
+- Removed `hardnessCap`: the hammer now breaks everything in the radius except blocks vanilla cannot break (bedrock...) and the `unbreakable` list. An old `hardnessCap` in the config is ignored.
+
 ## 0.7.1
 - The hammer now breaks every block in the radius, not only the ones the tool is effective on (`onlyEffectiveBlocks` is off by default). Existing configs that saved `true` keep it; set it to `false` or use the settings screen.
 

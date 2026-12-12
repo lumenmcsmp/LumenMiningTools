@@ -26,8 +26,6 @@
   "lumenminingtools.options.max_radius": "Tamaño máximo del hammer",
   "lumenminingtools.options.max_radius_tip": "0 = 1x1x1, 1 = 3x3x3, 2 = 5x5x5, 3 = 7x7x7 (máximo)",
   "lumenminingtools.options.shape": "Forma del hammer",
-  "lumenminingtools.options.hardness_cap": "Tope de dureza",
-  "lumenminingtools.options.hardness_cap_tip": "Los bloques extra no pueden ser más duros que el que minaste.",
   "lumenminingtools.options.only_effective": "Solo bloques efectivos",
   "lumenminingtools.options.only_effective_tip": "Saltea bloques que la herramienta no mina más rápido (tierra con pico).",
   "lumenminingtools.options.skip_block_entities": "Saltear cofres y hornos",

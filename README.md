@@ -33,12 +33,12 @@ After you break a block with the hammer tool (netherite pickaxe or shovel, Effic
 
 - `/lumenhammer` toggles it for you, `/lumenhammer on|off`, `/lumenhammer size 1|3|5` (up to 7 if `maxRadius` is 3). Right-clicking with the tool cycles the size (1x1x1, 3x3x3, 5x5x5). Your choice is saved per player.
 - Portal particles show which blocks the next swing breaks.
-- Settings under `"hammer"` in the config: `tools`, `minEfficiency` and the haste options (same as instamine), `activeByDefault`, `defaultRadius`, `maxRadius` (0 to 3, that is up to 7x7x7; a bigger value in an old config is cut to 3), `shape` (`CUBE` or `FACE_PLANE`, a flat square on the face you mine), `hardnessCap` (extra blocks must not be harder than the one you mined, so obsidian next to stone is safe), `onlyEffectiveBlocks`, `skipBlockEntities` (chests, furnaces...), `durability` (`PER_BLOCK` or `PER_SWING`), `dropsToPlayer`, `preview`, `cycleOnRightClick`, `cycleRequiresSneak`, `unbreakable`.
+- Settings under `"hammer"` in the config: `tools`, `minEfficiency` and the haste options (same as instamine), `activeByDefault`, `defaultRadius`, `maxRadius` (0 to 3, that is up to 7x7x7; a bigger value in an old config is cut to 3), `shape` (`CUBE` or `FACE_PLANE`, a flat square on the face you mine), `onlyEffectiveBlocks`, `skipBlockEntities` (chests, furnaces...), `durability` (`PER_BLOCK` or `PER_SWING`), `dropsToPlayer`, `preview`, `cycleOnRightClick`, `cycleRequiresSneak`, `unbreakable`.
 
 ## Renewable deepslate (on by default)
 Below Y=11 (`renewable.belowY`), lava flowing down onto water makes deepslate; lava next to water makes cobbled deepslate (flowing) or obsidian (source); lava on soul soil beside blue ice makes calcite. Each part has its own switch: `renewable.enabled`, `deepslateFromFlow`, `cobbledDeepslate`, `calcite`. Ported from deepslateinstamine (Apache-2.0).
 
-The hammer breaks neighbours through the normal break path with your tool, so Fortune, Silk Touch and Unbreaking apply. `onlyEffectiveBlocks` is off by default: the hammer breaks every block in the radius (dirt, logs, gravel...). Turn it on to only break blocks your tool actually mines faster (a pickaxe then leaves dirt and logs alone). Blocks harder than the one you mined are still skipped (`hardnessCap`).
+The hammer breaks neighbours through the normal break path with your tool, so Fortune, Silk Touch and Unbreaking apply. `onlyEffectiveBlocks` is off by default: the hammer breaks every block in the radius (dirt, logs, gravel...). Turn it on to only break blocks your tool actually mines faster (a pickaxe then leaves dirt and logs alone). Only vanilla-unbreakable blocks (bedrock...) and the `unbreakable` list are skipped; obsidian next to stone goes too.
 
 ## Optional client part (same jar)
 Nothing here is needed to play: the server does all the work and vanilla clients are fine. With LumenMiningTools on the client too you get:

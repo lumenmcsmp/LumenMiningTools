@@ -203,14 +203,9 @@ public class ServerTest implements ModInitializer {
         level.setBlock(CENTER.offset(0, 1, 0), Blocks.DEEPSLATE.defaultBlockState(), 2);
         level.setBlock(CENTER.offset(0, 0, 1), Blocks.BEDROCK.defaultBlockState(), 2);
         swing(level, cube, true, 1, eff5.copy(), beacon, null);
-        check("hardness cap + unbreakable: obsidian, deepslate and bedrock stay, 24 stone go",
-                remaining(level, 1) == 3 && !level.getBlockState(CENTER.offset(1, 0, 0)).isAir()
-                        && !level.getBlockState(CENTER.offset(0, 1, 0)).isAir() && !level.getBlockState(CENTER.offset(0, 0, 1)).isAir());
-
-        clear(level); cube(level, 1, Blocks.STONE);
-        level.setBlock(CENTER.offset(1, 0, 0), Blocks.OBSIDIAN.defaultBlockState(), 2);
-        swing(level, "{\"hammer\":{\"hardnessCap\":false}}", true, 1, eff5.copy(), beacon, null);
-        check("hardnessCap off: obsidian goes too", remaining(level, 1) == 0);
+        check("no hardness cap, only unbreakable stays: obsidian and deepslate go, bedrock stays",
+                remaining(level, 1) == 1 && !level.getBlockState(CENTER.offset(0, 0, 1)).isAir()
+                        && level.getBlockState(CENTER.offset(1, 0, 0)).isAir() && level.getBlockState(CENTER.offset(0, 1, 0)).isAir());
 
         clear(level); cube(level, 1, Blocks.STONE);
         level.setBlock(CENTER.offset(1, 0, 0), Blocks.CHEST.defaultBlockState(), 2);

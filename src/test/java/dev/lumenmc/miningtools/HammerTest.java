@@ -57,7 +57,6 @@ class HammerTest {
         assertTrue(c.hammer.enabled);
         assertEquals(1, c.hammer.defaultRadius);
         assertEquals(2, c.hammer.maxRadius);
-        assertTrue(c.hammer.hardnessCap);
         assertEquals(java.util.List.of("minecraft:netherite_pickaxe", "minecraft:netherite_shovel"), c.hammer.tools);
         Config bad = Config.parse("{\"hammer\":{\"maxRadius\":99,\"defaultRadius\":50,\"minHasteLevel\":0,\"shape\":null}}");
         assertEquals(3, bad.hammer.maxRadius);

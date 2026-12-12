@@ -108,7 +108,7 @@ public final class HammerService {
         return out;
     }
 
-    private boolean candidate(ServerLevel level, ServerPlayer p, BlockPos np, float centerHardness, ItemStack tool) {
+    private boolean candidate(ServerLevel level, ServerPlayer p, BlockPos np, ItemStack tool) {
         if (!level.hasChunkAt(np)) return false; // never load chunks just to hammer them
         BlockState ns = level.getBlockState(np);
         if (ns.isAir() || ns.getBlock() instanceof LiquidBlock) return false;
@@ -117,7 +117,6 @@ public final class HammerService {
         if (unbreakable.matches(BuiltInRegistries.BLOCK.getKey(ns.getBlock()).toString(), blockTags.in(ns::is))) return false;
         float h = ns.getDestroySpeed(level, np);
         if (h < 0) return false;
-        if (cfg.hardnessCap && h > centerHardness) return false;
         if (cfg.skipBlockEntities && level.getBlockEntity(np) != null) return false;
         return !cfg.onlyEffectiveBlocks || (tool.getDestroySpeed(ns) > 1.0F && tool.isCorrectToolForDrops(ns));
     }
@@ -127,11 +126,9 @@ public final class HammerService {
     /** Portal particles on the blocks the next swing would break. */
     public void preview(ServerPlayer p, BlockPos center, Direction face) {
         if (!cfg.preview || !canHammer(p) || !(p.level() instanceof ServerLevel level)) return;
-        BlockState cs = level.getBlockState(center);
-        float ch = cs.getDestroySpeed(level, center);
         ItemStack tool = p.getMainHandItem();
         for (BlockPos np : shape(p, center, face, entry(p).radius)) {
-            if (!candidate(level, p, np, ch, tool)) continue;
+            if (!candidate(level, p, np, tool)) continue;
             level.sendParticles(p, ParticleTypes.PORTAL, false, false, np.getX() + 0.5, np.getY() + 0.5, np.getZ() + 0.5, 3, 0.1, 0.1, 0.1, 0.1);
         }
     }
@@ -143,7 +140,6 @@ public final class HammerService {
         if (running || !canHammer(p)) return;
         ItemStack tool = p.getMainHandItem();
         Direction face = p.gameMode instanceof FaceTracker t ? t.lumenminingtools$faceAt(pos) : null;
-        float ch = state.getDestroySpeed(level, pos);
         int radius = entry(p).radius;
 
         Set<Integer> knownDrops = new HashSet<>();
@@ -155,7 +151,7 @@ public final class HammerService {
         try {
             for (BlockPos np : shape(p, pos, face, radius)) {
                 if (tool.isEmpty()) break; // the tool broke
-                if (!candidate(level, p, np, ch, tool)) continue;
+                if (!candidate(level, p, np, tool)) continue;
                 p.gameMode.destroyBlock(np); // fires the break events, so protection mods can say no
             }
         } finally {

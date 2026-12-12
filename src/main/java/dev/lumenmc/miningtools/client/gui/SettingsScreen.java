@@ -71,8 +71,7 @@ public final class SettingsScreen {
                     .integer(t("min_haste"), () -> c.hammer.minHasteLevel, v -> c.hammer.minHasteLevel = v, 2, 1, 10)
                     .choice(t("shape"), List.of(Shape.values()), () -> c.hammer.shape, v -> c.hammer.shape = v, Shape.CUBE,
                             s -> Component.translatable("lumenminingtools.shape." + s.name().toLowerCase()))
-                    .toggle(t("hardness_cap"), () -> c.hammer.hardnessCap, v -> c.hammer.hardnessCap = v, true).tooltip(t("hardness_cap_tip"))
-                    .toggle(t("only_effective"), () -> c.hammer.onlyEffectiveBlocks, v -> c.hammer.onlyEffectiveBlocks = v, true).tooltip(t("only_effective_tip"))
+                    .toggle(t("only_effective"), () -> c.hammer.onlyEffectiveBlocks, v -> c.hammer.onlyEffectiveBlocks = v, false).tooltip(t("only_effective_tip"))
                     .toggle(t("skip_block_entities"), () -> c.hammer.skipBlockEntities, v -> c.hammer.skipBlockEntities = v, true)
                     .choice(t("durability"), List.of(Config.Durability.values()), () -> c.hammer.durability, v -> c.hammer.durability = v, Config.Durability.PER_BLOCK,
                             d -> Component.translatable("lumenminingtools.durability." + d.name().toLowerCase()))
